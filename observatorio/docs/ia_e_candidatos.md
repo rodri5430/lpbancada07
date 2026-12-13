@@ -31,3 +31,11 @@ Resultado agregado do comparador: A conforme em 1/10 casos; B conforme em 8/10. 
 - Evidência de revisão e teste: execução real na bancada 07 em 17/11/2026 (`docs/EVIDENCIA_R04.md`); testes `PYTHONPATH=src python -m unittest discover -s tests` em `r04_mqtt/`. Revisão por outro elemento: [pendente ou NOME e PR].
 - Dados enviados à ferramenta: o enunciado, a estrutura do repositório e excertos de uplinks (identificadores e bytes de payload). Nenhuma credencial foi partilhada.
 
+## M2: esqueleto Django e API (2026-12-12)
+
+- **Ferramenta:** Claude (Anthropic).
+- **Finalidade:** Ajuda a criar o esqueleto Django da M2 (modelos, ingestão idempotente, API de consulta, comando de importação, testes).
+- **Componentes influenciados:** src/web/.
+- **Aceite:** estrutura dos três modelos, chave de evento por correlation_id, restrição única (chave_evento, grandeza).
+- **Revisão e teste:** 13 testes automáticos executados em Windows (OK); revisão por [nome do colega] no PR #[n]; unidades do contrato por confirmar com o docente.
+- **Limitação:** código ainda não revisto linha a linha por todos os elementos.

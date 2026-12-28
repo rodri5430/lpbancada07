@@ -1,0 +1,8 @@
+Python 3.12.10 em AMD64; melhor de 5; janela 15 min
+pontos | ordem | dicionario (ms) | ordenado (ms)
+1000 | por tempo | 1.0 | 0.8
+1000 | baralhada | 1.0 | 0.9
+10000 | por tempo | 9.8 | 8.1
+10000 | baralhada | 10.5 | 9.7
+100000 | por tempo | 104.2 | 84.2
+100000 | baralhada | 131.8 | 116.9

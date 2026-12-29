@@ -1,0 +1,55 @@
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Found 16 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: messages, rest_framework, staticfiles
+  Apply all migrations: admin, auth, authtoken, contenttypes, observacoes, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying auth.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying authtoken.0001_initial... OK
+  Applying authtoken.0002_auto_20160226_1747... OK
+  Applying authtoken.0003_tokenproxy... OK
+  Applying authtoken.0004_alter_tokenproxy_options... OK
+  Applying observacoes.0001_initial... OK
+  Applying sessions.0001_initial...test_resultados_iguais (observacoes.tests.test_m2.AgregacaoAlternativasTests.test_resultados_iguais) ... ok
+test_agregacao (observacoes.tests.test_m2.ApiTests.test_agregacao) ... ok
+test_anonimo_recebe_401 (observacoes.tests.test_m2.ApiTests.test_anonimo_recebe_401) ... ok
+test_datas_invalidas_dao_400 (observacoes.tests.test_m2.ApiTests.test_datas_invalidas_dao_400) ... ok
+test_filtro_por_dispositivo_e_intervalo (observacoes.tests.test_m2.ApiTests.test_filtro_por_dispositivo_e_intervalo) ... ok
+test_ingestao_autorizada_e_rejeitada (observacoes.tests.test_m2.ApiTests.test_ingestao_autorizada_e_rejeitada) ... ok
+test_ultima_usa_tempo_e_nao_ordem_de_insercao (observacoes.tests.test_m2.ApiTests.test_ultima_usa_tempo_e_nao_ordem_de_insercao) ... ok
+test_ausente_nao_vira_zero (observacoes.tests.test_m2.IngestaoTests.test_ausente_nao_vira_zero) ... ok
+test_campos_nao_contratados_e_pir_sao_ignorados (observacoes.tests.test_m2.IngestaoTests.test_campos_nao_contratados_e_pir_sao_ignorados) ... ok
+test_chegada_fora_de_ordem (observacoes.tests.test_m2.IngestaoTests.test_chegada_fora_de_ordem) ... ok
+test_invalido_rejeita_campo_sem_parar_os_restantes (observacoes.tests.test_m2.IngestaoTests.test_invalido_rejeita_campo_sem_parar_os_restantes) ... ok
+test_mesmo_valor_eventos_diferentes_sao_duas_observacoes (observacoes.tests.test_m2.IngestaoTests.test_mesmo_valor_eventos_diferentes_sao_duas_observacoes) ... ok
+test_reproducao_da_evidencia_e_idempotente (observacoes.tests.test_m2.IngestaoTests.test_reproducao_da_evidencia_e_idempotente) ... ok
+test_mensagens_reais_chegam_a_api (observacoes.tests.test_m2_integracao.IntegracaoTests.test_mensagens_reais_chegam_a_api) ... ok
+test_falha_a_meio_nao_deixa_dados_parciais (observacoes.tests.test_m2_integracao.InterrupcaoTests.test_falha_a_meio_nao_deixa_dados_parciais) ... ok
+test_linha_corrompida_nao_interrompe_as_seguintes (observacoes.tests.test_m2_integracao.InterrupcaoTests.test_linha_corrompida_nao_interrompe_as_seguintes) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 3.837s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+ OK
+System check identified no issues (0 silenced).

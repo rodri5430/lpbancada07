@@ -1,0 +1,6 @@
+Data (UTC): 2026-12-28T19:52:11+00:00
+1. primeira importação: {"tentativas": {"sem_medicoes": 9, "aceite": 2}, "observacoes_criadas": 12}
+2. novo processo, observações/tentativas: ['12', '11']
+3. repetir importação: {"tentativas": {"duplicada": 11}, "observacoes_criadas": 0}
+4. novo processo, observações/tentativas: ['12', '22']
+RESULTADO: OK

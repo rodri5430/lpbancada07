@@ -69,30 +69,31 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "config.wsgi.application"
 
-# Base de dados: SQLite por omissão (ficheiro persistente em disco); PostgreSQL
-# se DB_ENGINE=postgresql. Confirmar qual é a "solução relacional indicada no
-# ambiente-base" e usar essa na demonstração.
-if os.getenv("DB_ENGINE", "sqlite").lower() == "postgresql":
+# Base de dados (DB_ENGINE): "mariadb" (ou "mysql") = base do ambiente-base;
+# "sqlite" (omissão) = desenvolvimento local e testes. As tabelas são criadas
+# por `python manage.py migrate`; create_database.sql serve só para criar a BD.
+_motor = os.getenv("DB_ENGINE", "sqlite").strip().lower()
+if _motor in {"mariadb", "mysql"}:
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.mysql",
-            "NAME": os.getenv("DB_NAME"),
-            "USER": os.getenv("DB_USER"),
-            "PASSWORD": os.getenv("DB_PASSWORD"),
-            "HOST": os.getenv("DB_HOST"),
-            "PORT": os.getenv("DB_PORT", "3306"),
-            "OPTIONS": {
-                "charset": "utf8mb4",
-            },
+            "NAME": os.getenv("DB_NAME", "bancada7LP"),
+            "USER": os.getenv("DB_USER", ""),
+            "PASSWORD": os.getenv("DB_PASSWORD", ""),
+            "HOST": os.getenv("DB_HOST") or "localhost",
+            "PORT": os.getenv("DB_PORT") or "3306",
+            "OPTIONS": {"charset": "utf8mb4"},
         }
     }
-else:
+elif _motor == "sqlite":
     DATABASES = {
         "default": {
             "ENGINE": "django.db.backends.sqlite3",
             "NAME": os.getenv("SQLITE_PATH") or str(BASE_DIR / "db.sqlite3"),
         }
     }
+else:
+    raise RuntimeError(f"DB_ENGINE desconhecido: {_motor!r} (usar sqlite ou mariadb)")
 
 AUTH_PASSWORD_VALIDATORS = [
     {"NAME": "django.contrib.auth.password_validation.UserAttributeSimilarityValidator"},
@@ -115,7 +116,7 @@ REST_FRAMEWORK = {
         "rest_framework.authentication.TokenAuthentication",
         "rest_framework.authentication.SessionAuthentication",
     ],
-    # Por omissão, só utilizadores autenticados consultam (documentar em docs/API_M2.md).
+    # Por omissão, só utilizadores autenticados consultam (documentado em README_M2.md).
     "DEFAULT_PERMISSION_CLASSES": ["rest_framework.permissions.IsAuthenticated"],
     "DEFAULT_PAGINATION_CLASS": "rest_framework.pagination.LimitOffsetPagination",
     "PAGE_SIZE": 100,

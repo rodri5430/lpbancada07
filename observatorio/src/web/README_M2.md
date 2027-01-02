@@ -70,9 +70,27 @@ curl -H "Authorization: Token $T" \
 - **Contrato de grandezas** (`observacoes/contrato.py`): unidades e limites são PROPOSTA a confirmar com o docente; `pir` excluído (inferência de ocupação).
 - **Mensagens de configuração** (com `soft_ver`/`hard_ver`...) não geram observações.
 
-## Por fazer (M2)
+## Base de dados MariaDB (ambiente-base)
 
-- Ligar o consumidor MQTT (R04) a `observacoes.ingestao.registar_uplink` (comando `consumir_mqtt`).
-- Benchmark R09 (`dicionario` vs `ordenado`) com volumes crescentes, registar tempos.
-- Página Django simples de monitorização (opcional; a API já cobre R08).
-- Confirmar base de dados do ambiente-base (PostgreSQL?) e unidades do sensor.
+```bash
+sudo apt install libmariadb-dev pkg-config build-essential python3-dev
+pip install mysqlclient
+# criar a BD e o utilizador (ver create_database.sql, só as 3 primeiras linhas: CREATE DATABASE)
+# no .env: DB_ENGINE=mariadb, DB_NAME, DB_USER, DB_PASSWORD, DB_HOST, DB_PORT
+python manage.py migrate        # o Django cria as tabelas (observacoes_*)
+```
+As tabelas são criadas pelas migrações; o resto de `create_database.sql` é referência do esquema e não deve ser executado juntamente com `migrate` (nomes de tabela diferentes).
+
+## Consumidor MQTT -> base de dados (R04, R06)
+
+Processo separado da API (outro terminal):
+```bash
+python manage.py consumir_mqtt [--jsonl ../data/mqtt_received.jsonl]
+```
+Lê as credenciais do `.env` do R04 (`../r04_mqtt/.env`, ou `R04_ENV_PATH`). Cada uplink é interpretado (`interpretar_uplink`), validado e gravado com `modo_aquisicao=live`. Mensagens inválidas e falhas da BD vão para o log sem parar o consumidor. QoS 0: mensagens perdidas durante uma interrupção não são recuperadas.
+
+## Por fazer
+
+- Demonstração real com o broker (consumir_mqtt) e registo da evidência.
+- Confirmar com o docente as unidades/limites do HKT IAQ-900 O3 (`contrato.py`).
+- Relatório: síntese desde M1, tabela requisito -> ficheiro -> teste -> resultado, registo de IA atualizado.
